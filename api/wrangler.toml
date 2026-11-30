@@ -1,0 +1,19 @@
+name = "kopa-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+WEB_ORIGIN = "https://kopa-web.pages.dev"          # your Pages URL / custom domain
+API_URL = "https://kopa-api.YOUR-SUBDOMAIN.workers.dev"  # this Worker's public URL (MTN calls back here)
+MANUAL_ONLY = "true"       # true = all applications, payouts and repayments are handled by staff
+MTN_ENV = "sandbox"        # change to "production" when MTN approves you
+MTN_CURRENCY = "EUR"       # sandbox only supports EUR; use "UGX" in production
+AT_USERNAME = "sandbox"    # your Africa's Talking username in production
+
+# Secrets (Cloudflare dashboard > Variables and Secrets):
+# SUPABASE_URL, SUPABASE_SERVICE_KEY, AT_API_KEY,
+# MTN_COL_USER, MTN_COL_KEY, MTN_COL_SUB, MTN_DIS_USER, MTN_DIS_KEY, MTN_DIS_SUB
+
+[triggers]
+crons = ["0 21 * * *"]   # daily at 21:00 UTC (midnight Kampala): marks late loans overdue

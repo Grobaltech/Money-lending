@@ -1,0 +1,4 @@
+{ "name": "kopa-api", "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "dependencies": { "@supabase/supabase-js": "^2.45.0", "zod": "^3.23.8" },
+  "devDependencies": { "wrangler": "^3.80.0" } }
