@@ -233,3 +233,4 @@ export default {
     return json(env, { error: 'Not found' }, 404);
   },
 };
+
